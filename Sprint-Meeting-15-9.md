@@ -55,11 +55,9 @@ ORM tự động thực hiện các bước sau:
 
 Ánh xạ (Mapping): Tạo mối liên kết giữa các class trong chương trình và các bảng trong database.
 
-Mỗi class ↔ table
-
-Mỗi attribute (thuộc tính) ↔ column (cột)
-
-Mỗi object instance ↔ record (bản ghi)
+* Mỗi **class ↔ table**
+* Mỗi **attribute (thuộc tính) ↔ column (cột)**
+* Mỗi **object instance ↔ record** (bản ghi)
 
 Chuyển đổi dữ liệu (Data translation):
 
