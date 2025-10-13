@@ -61,8 +61,21 @@ ORM tự động thực hiện các bước sau:
 
 Chuyển đổi dữ liệu (Data translation):
 
-Khi lập trình viên tạo/sửa/xóa một đối tượng trong code, ORM sẽ tự động chuyển đổi thành lệnh SQL tương ứng để cập nhật CSDL.
+* Khi lập trình viên tạo/sửa/xóa một đối tượng trong code, ORM sẽ tự động chuyển đổi thành lệnh SQL tương ứng để cập nhật CSDL.
+* Truy xuất dữ liệu (Querying):
+* Thay vì viết câu SQL, ta có thể truy vấn bằng cú pháp của ngôn ngữ lập trình (ví dụ: User.objects.filter(name="Trang")).
+```
+# Thêm dữ liệu
+student = Student(name="Trang", age=21)
+student.save()
 
-Truy xuất dữ liệu (Querying):
+# Lấy dữ liệu
+students = Student.objects.all()
 
-Thay vì viết câu SQL, ta có thể truy vấn bằng cú pháp của ngôn ngữ lập trình (ví dụ: User.objects.filter(name="Trang")).
+# Cập nhật dữ liệu
+student.age = 22
+student.save()
+
+# Xóa dữ liệu
+student.delete()
+```
