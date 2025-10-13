@@ -1,10 +1,10 @@
 # User Story 8: Mirgration
 Migration được coi như là version control cho database, cho phép team có thể dễ dàng thay đổi và chia sẻ schema của database trong chương trình với nhau. Migratiom cơ bản được sử dụng cùng với schema builder để dễ dàng xây dựng cấu trúc cho database schema.
 
-## Cấu trúc
+### Cấu trúc
 Một migration class chứa hai hàm cơ bản là: up và down. Hàm up được dùng để tạo table, cột hay index mới vào trong database, trong khi hàm down đơn giản chỉ dùng để làm ngược lại những thao tác ở hàm up.
 
-## Code mẫu
+### Code mẫu
 Cú pháp tạo bảng qua migration
 ```
 php artisan make:migration create_post_table
@@ -41,3 +41,30 @@ return new class extends Migration
     }
 };
 ```
+#User story 9: ORM
+ORM (Object-Relational Mapping) là kỹ thuật ánh xạ (mapping) giữa:
+
+Các đối tượng (Object) trong lập trình hướng đối tượng (như class, thuộc tính, phương thức)
+
+Và các bảng dữ liệu (Table) trong cơ sở dữ liệu quan hệ (SQL).
+
+Nói cách khác, ORM cho phép bạn làm việc với dữ liệu như với các đối tượng trong code, mà không cần quan tâm đến chi tiết SQL như SELECT, INSERT, UPDATE, hay DELETE.
+
+### Cách hoạt động
+ORM tự động thực hiện các bước sau:
+
+Ánh xạ (Mapping): Tạo mối liên kết giữa các class trong chương trình và các bảng trong database.
+
+Mỗi class ↔ table
+
+Mỗi attribute (thuộc tính) ↔ column (cột)
+
+Mỗi object instance ↔ record (bản ghi)
+
+Chuyển đổi dữ liệu (Data translation):
+
+Khi lập trình viên tạo/sửa/xóa một đối tượng trong code, ORM sẽ tự động chuyển đổi thành lệnh SQL tương ứng để cập nhật CSDL.
+
+Truy xuất dữ liệu (Querying):
+
+Thay vì viết câu SQL, ta có thể truy vấn bằng cú pháp của ngôn ngữ lập trình (ví dụ: User.objects.filter(name="Trang")).
