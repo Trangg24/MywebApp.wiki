@@ -9,4 +9,29 @@ Route::get('hello', function () {
     return 'Hello World';
 });
 ```
-## 2. 
+Code
+
+```
+
+// định tuyến cơ bản
+
+Route::get('/post', function(){
+    return "Đây là trang bài viết";
+});
+
+// Đường dẫn dành cho admin
+Route::get('/admin/product', function(){
+    return "Trang quản lí sản phẩm";
+});
+
+// Đường dẫn vào trang admin thêm sản phẩm
+Route::get('/admin/product/add', function(){
+     return "Trang thêm sản phẩm";
+});
+
+
+// định tuyến có tham số
+Route::get('/posts/{id}', function($id){
+    return $id;
+});
+```
