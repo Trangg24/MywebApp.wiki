@@ -1,43 +1,51 @@
-Ghép nối những kiến thức trong phần User Story 1 và minh họa cụ thể bằng các phần code trong Laravel Framework.
+# Cài đặt môi trường phát triển Laravel
+* Cài đặt PHP: Laravel yêu cầu phiên bản PHP 7.3 trở lên. Bạn có thể cài đặt PHP thông qua [trang chính thức PHP](https://www.php.net/) hoặc sử dụng các công cụ như XAMPP, MAMP, hoặc Laragon để cài đặt PHP và máy chủ Apache.
 
-# Laravel Framework Web App (repo Project)
+* Cài đặt Composer: Composer là trình quản lý thư viện cho PHP, giúp bạn cài đặt và quản lý các thư viện của Laravel.
 
+* Tải Composer tại composer.org
 
-# Khái niệm:
-Route(tuyến đường) là cơ chế xác định đường đi của một request từ trình duyệt đến phần xử lý trong ứng dụng. Khu người dùng gõ một URL(ví dụ: http://example.com/home), Laravel sẽ dựa vào Route để quyết định nên trả về nội dung gì.
+* Cài đặt Web Server: Bạn có thể sử dụng Apache hoặc Nginx làm web server cho Laravel. Nếu sử dụng XAMPP hoặc Laragon, chúng đã tích hợp sẵn Apache.
 
-Chức năng chính:
+* Cài đặt Database: Laravel hỗ trợ nhiều loại cơ sở dữ liệu, bao gồm MySQL, PostgreSQL, SQLite, và SQL Server. Bạn cần cài đặt một trong các cơ sở dữ liệu này để sử dụng trong ứng dụng Laravel.
 
-Mapping (ánh xạ) giữa URL và logic xử lý (Closure, Controller, View).
-Giúp tổ chức code gọn gàng, dễ bảo trì.
-Hỗ trợ nhiều phương thức HTTP: GET, POST, PUT, DELETE,…
-#Code bài tập
-Route trong ứng dụng Web
+Chạy ứng dụng Laravel: Sau khi cài đặt thành công, bạn có thể chạy ứng dụng Laravel bằng cách sử dụng lệnh:
 
-Thiết lập đường dẫn để bộ điều khiển (Controller) đưa dữ liệu (Model) ra bộ hiển thị (View)
-Thiết lập đường dẫn để yêu cầu từ bộ hiển thị View (với tương tác người dùng) để thực hiện các yêu cầu gửi tới bộ điều khiển, nhận và gửi các dữ liệu và hoặc thực hiện các logic của doanh nghiệp.
+# Cấu trúc code Laravel
+app/: Chứa mã nguồn của ứng dụng, bao gồm các thư mục con như:
 
-Ví dụ
-```
+Http/: Chứa các controller, middleware và các lớp liên quan đến HTTP request.
 
-// định tuyến cơ bản
+Models/: Chứa các mô hình dữ liệu Eloquent.
 
-Route::get('/post', function(){
-     return "Đây là trang bài viết";
- });
+Console/: Chứa các lệnh Artisan tuỳ chỉnh.
 
-// Đường dẫn dành cho admin
-Route::get('/admin/product', function(){
-     return "Trang quản lí sản phẩm";
-});
+bootstrap/: Thư mục này chứa các tệp cần thiết để khởi động ứng dụng. Tệp app.php trong thư mục này khởi tạo các thành phần cơ bản của ứng dụng.
 
-// Đường dẫn vào trang admin thêm sản phẩm
-Route::get('/admin/product/add', function(){
-    return "Trang thêm sản phẩm";
-});
+config/: Chứa các tệp cấu hình của ứng dụng, như cấu hình cơ sở dữ liệu, email, session, và các dịch vụ khác.
 
-// định tuyến có tham số
-Route::get('/posts/{id}', function($id){
-     return $id;
-});
-```
+database/: Chứa các tệp migration và seeding của cơ sở dữ liệu.
+
+migrations/: Quản lý các thay đổi trong cơ sở dữ liệu, như tạo bảng, chỉnh sửa bảng,…
+
+factories/: Chứa các factory để tạo dữ liệu giả lập cho ứng dụng.
+
+seeds/: Quản lý việc tạo dữ liệu mẫu cho cơ sở dữ liệu.
+
+public/: Thư mục này là nơi chứa các tệp tài nguyên công khai như ảnh, CSS, JavaScript. Tệp index.php trong thư mục này là điểm vào của ứng dụng web.
+
+resources/: Chứa các tệp tài nguyên của ứng dụng, bao gồm:
+
+views/: Chứa các tệp Blade template.
+
+lang/: Chứa các tệp ngôn ngữ cho ứng dụng.
+
+sass/, js/: Chứa các tệp nguồn cho các tài nguyên front-end như CSS (Sass) và JavaScript.
+
+routes/: Chứa các tệp định nghĩa routes (định tuyến URL) cho ứng dụng. Thư mục này bao gồm các tệp như web.php, api.php, nơi bạn định nghĩa các tuyến đường cho ứng dụng của mình.
+
+storage/: Thư mục này chứa các tệp tạm thời của ứng dụng như logs, cache, và các tệp tải lên của người dùng.
+
+tests/: Chứa các tệp kiểm thử ứng dụng.
+
+vendor/: Thư mục này chứa tất cả các thư viện được cài đặt qua Composer.
