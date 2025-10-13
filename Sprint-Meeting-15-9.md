@@ -5,7 +5,7 @@ Migration được coi như là version control cho database, cho phép team có
 Một migration class chứa hai hàm cơ bản là: up và down. Hàm up được dùng để tạo table, cột hay index mới vào trong database, trong khi hàm down đơn giản chỉ dùng để làm ngược lại những thao tác ở hàm up.
 
 ## Code mẫu
-'''
+```
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -35,4 +35,4 @@ return new class extends Migration
         Schema::dropIfExists('posts');
     }
 };
-'''
+```
