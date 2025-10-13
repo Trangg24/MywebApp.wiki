@@ -41,7 +41,7 @@ return new class extends Migration
     }
 };
 ```
-#User story 9: ORM
+# User story 9: ORM
 ORM (Object-Relational Mapping) là kỹ thuật ánh xạ (mapping) giữa:
 
 Các đối tượng (Object) trong lập trình hướng đối tượng (như class, thuộc tính, phương thức)
