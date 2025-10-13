@@ -5,11 +5,14 @@ Migration được coi như là version control cho database, cho phép team có
 Một migration class chứa hai hàm cơ bản là: up và down. Hàm up được dùng để tạo table, cột hay index mới vào trong database, trong khi hàm down đơn giản chỉ dùng để làm ngược lại những thao tác ở hàm up.
 
 ### Code mẫu
-Cú pháp tạo bảng qua migration
+B1: Cú pháp tạo bảng qua migration
 ```
 php artisan make:migration create_post_table
 ```
-
+B2: Kích hoạt migration
+```
+php artisan migrate
+```
 ```
 <?php
 
